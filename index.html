@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dança na Palma da Mão</title>
+<meta name="description" content="Plataforma colaborativa em que professores de Educação Física compartilham intervenções pedagógicas para o ensino da dança, em vídeos verticais curtos.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dança">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Identidade visual: cores tiradas do protótipo aprovado */
+:root{color-scheme:dark;--bg:#0B0B0B;--fundo:#050605;--card:#12291C;--card2:#0F2C1E;--linha:#1F3B2B;--verde:#30C870;--tinta:#F2F5F3;--suave:#8FA096;--perigo:#FF7A7A;--amarelo:#F4C430;--r:16px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+#app{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);position:relative}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.splash{min-height:100vh;min-height:100dvh;display:grid;place-content:center;text-align:center;gap:6px;padding:24px}
+.splash b{font-size:28px;line-height:1.1;font-weight:800}
+.splash span{color:var(--verde);font-weight:600}
+.splash small{color:var(--suave);font-size:14px;margin-top:10px}
+</style>
+<div id="app"><div class="splash"><b>Dança na Palma da Mão</b><span>Saberes em movimento</span><small>Carregando…</small></div></div>
+
+<style>
+/* Barra inferior: Início, Buscar, Salvos, Perfil + botão de publicar */
+#barra{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));margin:0 auto;max-width:440px;padding:0 12px;display:flex;gap:10px;z-index:10}
+#barra[hidden]{display:none}
+.abas{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:64px;border-radius:22px;background:rgba(9,14,11,.92);border:1px solid var(--linha);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.abas a{display:grid;justify-items:center;align-content:center;gap:4px;color:var(--suave);text-decoration:none;font-size:13px;font-weight:600;line-height:1}
+.abas a[aria-current=page]{color:var(--verde)}
+.mais{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--verde);color:#04140B;box-shadow:0 6px 20px rgba(48,200,112,.35)}
+</style>
+<nav id="barra" aria-label="Navegação principal" hidden>
+  <div class="abas">
+    <a href="#inicio" data-aba="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Início</a>
+    <a href="#buscar" data-aba="buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>Buscar</a>
+    <a href="#salvos" data-aba="salvos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg>Salvos</a>
+    <a href="#perfil" data-aba="perfil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>Perfil</a>
+  </div>
+  <a class="mais" href="#nova" aria-label="Publicar nova aula"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+</nav>
+
+<style>
+/* Peças comuns das telas */
+.tela{padding:calc(18px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom))}
+.cab h1{margin:0;font-size:32px;line-height:1.05;font-weight:800}
+.cab p{margin:6px 0 16px;color:var(--suave);font-size:15px}
+.sec{margin:22px 0 10px;font-size:17px;font-weight:700}
+.linha-sec{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px}
+.linha-sec .sec{margin:0}
+.suave{color:var(--suave);font-size:14px}
+.verde{color:var(--verde);font-size:14px;font-weight:600}
+.dica{color:var(--suave);font-size:14px;margin:4px 0 8px}
+.centro{text-align:center}
+.vazio{text-align:center;color:var(--suave);padding:36px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.rolar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.chips.rolar::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--linha);background:transparent;font-size:14px;font-weight:500;line-height:1.2;text-align:left}
+.chip[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#04140B;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:600}
+.tag.v{background:var(--verde);color:#04140B}
+.tag.ab{background:rgba(48,200,112,.14);color:var(--verde)}
+.status{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(48,200,112,.15);color:var(--verde)}
+.status.pend{background:rgba(244,196,48,.16);color:var(--amarelo)}
+.status.rec{background:rgba(255,122,122,.15);color:var(--perigo)}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:var(--r);padding:14px}
+.card h4{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--verde)}
+.card p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--linha);background:transparent;font-size:15px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--verde);border-color:var(--verde);color:#04140B}
+.btn.txt{border-color:transparent;color:var(--suave)}
+.btn.perigo{border-color:rgba(255,122,122,.45);color:var(--perigo)}
+.btn.largo{width:100%;min-height:52px;font-size:16px;margin-top:10px}
+.btn.mini{min-height:38px;padding:0 12px;font-size:14px}
+.link{background:none;border:0;padding:8px 0;color:var(--verde);font-weight:600;font-size:15px;text-decoration:none}
+.link-inline{background:none;border:0;padding:0;color:var(--verde);font-weight:600;text-decoration:underline;font-size:inherit}
+.icone-btn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--linha);text-decoration:none}
+.av{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:var(--card2);color:var(--verde);font-weight:700;border:1px solid var(--linha)}
+.av.p{width:32px;height:32px;font-size:13px}
+.av.m{width:44px;height:44px;font-size:15px}
+.av.g{width:72px;height:72px;font-size:24px}
+.barra-topo{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:8px;margin-bottom:14px}
+.barra-topo .centro b{display:block;font-size:17px}
+.barra-topo .centro small{color:var(--suave);font-size:13px}
+.thumb{width:60px;height:80px;border-radius:10px;object-fit:cover;background:var(--card2);display:grid;place-items:center;color:var(--verde)}
+.rot{display:block;font-size:13px;font-weight:600;color:var(--verde);line-height:1.3}
+.rot span{color:var(--suave);font-weight:500}
+</style>
+
+<style>
+/* Entrar e criar conta */
+.entrar{padding-top:calc(48px + env(safe-area-inset-top))}
+.marca-grande{text-align:center}
+.logo{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--verde);color:#04140B}
+.marca-grande h1{margin:16px 0 2px;font-size:30px;line-height:1.1;font-weight:800}
+.marca-grande p{margin:0;color:var(--verde);font-weight:600}
+.intro{color:var(--suave);text-align:center;margin:14px 0 24px}
+.abas-entrar{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--linha);margin-bottom:8px}
+.abas-entrar button{min-height:44px;border:0;border-radius:10px;background:transparent;font-weight:600;color:var(--suave)}
+.abas-entrar button[aria-selected=true]{background:var(--verde);color:#04140B}
+</style>
+
+<style>
+/* Feed vertical (Início) */
+.feed{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.feed::-webkit-scrollbar{display:none}
+.clip{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sombra{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 48%,rgba(0,0,0,.82) 100%)}
+.topo{position:fixed;top:0;left:0;right:0;margin:0 auto;max-width:440px;padding:calc(12px + env(safe-area-inset-top)) 12px 0 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:5;pointer-events:none}
+.topo>*{pointer-events:auto}
+.marca b{display:block;font-size:17px;font-weight:800;line-height:1.25;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.marca small{font-size:13px;color:#d3ddd7}
+.topo-dir{display:flex;align-items:center;gap:6px}
+.dur{min-height:30px;padding:0 10px;border-radius:999px;background:rgba(0,0,0,.45);font-size:13px;font-weight:600;line-height:30px}
+.dur:empty{display:none}
+.som{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);display:grid;place-items:center}
+.info{position:absolute;left:16px;right:84px;bottom:calc(98px + env(safe-area-inset-bottom))}
+.info h2{margin:10px 0 6px;font-size:22px;line-height:1.15;font-weight:800}
+.info p{margin:0;font-size:15px;color:#e1e8e4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.autor{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600}
+.lado{position:absolute;right:10px;bottom:calc(108px + env(safe-area-inset-bottom));display:grid;gap:14px;justify-items:center}
+.acao{display:grid;justify-items:center;gap:5px;width:60px;background:none;border:0;padding:0;font-size:13px;font-weight:600;text-decoration:none}
+.bola{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(18,41,28,.85);border:1px solid rgba(48,200,112,.35)}
+.acao[aria-pressed=true] .bola{background:var(--verde);color:#04140B}
+.pausa{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.clip.pausado .pausa{opacity:1}
+.deslize{position:absolute;left:50%;top:44%;transform:translateX(-50%);background:rgba(0,0,0,.55);border-radius:999px;padding:8px 14px;font-size:14px;white-space:nowrap;pointer-events:none;animation:some 7s forwards}
+@keyframes some{0%,80%{opacity:1}100%{opacity:0}}
+.feed-vazio{min-height:100vh;min-height:100dvh;display:grid;place-content:center;gap:12px;text-align:center;padding:24px 24px 120px}
+.feed-vazio b{font-size:22px;line-height:1.2}
+.feed-vazio p{margin:0;color:var(--suave)}
+</style>
+
+<style>
+/* Explorar, Salvos, Perfil e Moderação */
+.busca{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border-radius:14px;background:var(--card);border:1px solid var(--linha);color:var(--suave);margin-bottom:14px}
+.busca input{flex:1;border:0;background:transparent;color:var(--tinta);font:inherit;font-size:16px;line-height:1.4;padding:12px 0;outline:none}
+.busca:focus-within{border-color:var(--verde)}
+.lista{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:60px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:10px;border-radius:var(--r);background:var(--card);border:1px solid var(--linha);text-decoration:none;color:var(--suave)}
+.item b,.topo-card b{display:block;color:var(--tinta);font-size:15px;line-height:1.3;margin:3px 0}
+.item small,.topo-card small{color:var(--suave);font-size:13px}
+.salvo,.pub,.mod{background:var(--card);border:1px solid var(--linha);border-radius:var(--r);padding:12px;margin-bottom:10px}
+.topo-card{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none}
+.duas{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nota{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;border:0;background:rgba(0,0,0,.25);color:#dfe7e2;font-size:14px;text-align:left;line-height:1.4}
+.nota.vazia{color:var(--verde);font-weight:600}
+.botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.perfil-topo{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:14px;align-items:center}
+.perfil-topo .nome{margin:0;font-size:22px;line-height:1.15;font-weight:800}
+.perfil-topo .tag{margin-top:6px}
+.apresentacao{margin:12px 0 0;color:#dfe7e2;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 4px}
+.stats div{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:12px}
+.stats b{display:block;font-size:26px;line-height:1.1;font-weight:800}
+.stats span{font-size:13px;color:var(--suave);line-height:1.3;display:block;margin-top:4px}
+.pub-pe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.pub-pe .suave{flex:1 1 100%;font-size:13px}
+.pub-pe .btn{margin-left:auto}
+.motivo{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,122,122,.1);color:#ffc2c2;font-size:14px}
+.aviso-mod{display:flex;align-items:center;gap:12px;margin:16px 0 4px;padding:14px;border-radius:var(--r);background:rgba(244,196,48,.1);border:1px solid rgba(244,196,48,.35);text-decoration:none}
+.aviso-mod b{display:block;font-size:15px}
+.aviso-mod small{color:var(--suave);font-size:13px}
+.aviso-mod svg:last-child{margin-left:auto;flex:none}
+.mod h2{margin:10px 0 6px;font-size:19px;line-height:1.2}
+.mod .midia{max-height:52vh}
+.mod details{margin-top:10px}
+.mod summary{cursor:pointer;color:var(--verde);font-weight:600;font-size:15px;padding:6px 0}
+.mod details .card{margin-top:8px}
+</style>
+
+<style>
+/* Ficha da aula (Orientações) */
+.autor-linha{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center}
+.autor-linha b{display:block;font-size:15px}
+.autor-linha small{color:var(--suave);font-size:13px}
+.autor-linha .sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:3px}
+.meta{color:var(--suave);font-size:14px;margin:10px 0}
+.midia{border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:62vh;margin:12px auto}
+.midia video{width:100%;height:100%;object-fit:cover;display:block}
+.titulo{margin:6px 0 10px;font-size:26px;line-height:1.12;font-weight:800}
+.bloco{margin-top:18px}
+.bloco h3{margin:0 0 10px;font-size:17px}
+.bloco .card+.card,.hab+.hab{margin-top:10px}
+.passos{margin:0;padding-left:22px}
+.passos li{margin:6px 0}
+.hab{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--linha)}
+.hab b{color:var(--verde)}
+.hab p{margin:4px 0 0;font-size:15px}
+.ficha{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.acoes-fixas{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:440px;padding:22px 16px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;background:linear-gradient(180deg,rgba(11,11,11,0),var(--bg) 40%);z-index:6}
+.acoes-fixas .icone-btn{width:48px;height:48px}
+.acoes-fixas .btn{min-height:48px}
+</style>
+
+<style>
+/* Formulários */
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend{font-size:16px;font-weight:700;margin-bottom:8px;padding:0}
+i{font-style:normal;color:var(--verde)}
+.campo{display:grid;gap:6px;margin-top:14px}
+.campo>span:first-child{font-size:15px;font-weight:600}
+.campo em{font-style:normal;color:var(--suave);font-weight:400}
+input[type=text],input[type=email],input[type=password],textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;color:var(--tinta);background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:12px 14px}
+textarea{min-height:96px;resize:vertical}
+input[type=text]:focus,input[type=email]:focus,input[type=password]:focus,textarea:focus{border-color:var(--verde);outline:none}
+::placeholder{color:#6f7f76}
+[aria-invalid=true]{border-color:var(--perigo)!important}
+.erro{color:var(--perigo);font-size:14px;margin:6px 0 0}
+.erro:empty{display:none}
+.alerta{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:rgba(244,196,48,.12);color:#f6dc8a;font-size:14px}
+.escolha-video{display:grid;place-items:center;align-content:center;gap:8px;width:100%;text-align:center;border:1.5px dashed rgba(48,200,112,.55);border-radius:18px;background:var(--card2);min-height:220px;padding:18px;position:relative;overflow:hidden}
+.escolha-video b{font-size:17px}
+.icone-grande{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:rgba(48,200,112,.14);color:var(--verde)}
+.escolha-video.cheio{padding:0;border-style:solid;aspect-ratio:9/16;max-height:440px;min-height:0}
+.escolha-video.cheio video{width:100%;height:100%;object-fit:cover}
+.selo{position:absolute;top:12px;left:12px;background:var(--verde);color:#04140B;font-size:13px;font-weight:700;line-height:26px;padding:0 10px;border-radius:999px}
+.video-info{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;color:var(--suave);font-size:14px}
+.hab-op{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:12px;border-radius:12px;border:1px solid var(--linha);background:var(--card);margin-top:8px;cursor:pointer}
+.hab-op input,.check input{width:20px;height:20px;accent-color:var(--verde);margin:2px 0 0}
+.hab-op b{color:var(--verde)}
+.hab-op small{color:var(--suave);font-size:13px;margin-left:6px}
+.hab-op p{margin:3px 0 0;font-size:14px;color:#d8e0db}
+.check{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;margin-top:22px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--linha);font-size:14px;line-height:1.45;cursor:pointer}
+.form-tela{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.zona-perigo{margin-top:28px;padding-top:18px;border-top:1px solid var(--linha)}
+</style>
+
+<style>
+/* Folha inferior e avisos */
+#folha{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#folha[hidden]{display:none}
+.painel{width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:#101914;border:1px solid var(--linha);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom))}
+.painel h3{margin:0 0 4px;font-size:19px}
+.painel textarea{margin-top:8px}
+.painel .card{margin:12px 0}
+.painel .botoes .btn{flex:1}
+.painel ul{margin:8px 0;padding-left:20px}
+.painel li{margin:6px 0;font-size:15px}
+#aviso{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(88px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:380px;background:#1b2a21;border:1px solid var(--linha);border-radius:14px;padding:12px 14px;font-size:14px;z-index:30;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+#aviso.on{opacity:1;transform:none}
+</style>
+<div id="folha" hidden></div>
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script src="vendor/supabase-2.119.2.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* ---------- Configuração do projeto ---------- */
+const CONFIG = {
+  url: 'https://hnktdbjpmxksmjhgwhwn.supabase.co',
+  chave: 'sb_publishable_5lfEQrmsj9YOVTU_YrsrfQ_vZRlLUbn', /* chave pública: feita para ficar no app */
+  limiteMB: 50,
+  limiteSeg: 60,
+  contato: 'dancanapalmadamao@gmail.com'
+};
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DIA = 86400000;
+const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Ícones ---------- */
+const IC = {
+  play: '<path d="M7 4.5v15l12-7.5z"/>',
+  playCheio: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
+  busca: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+  salvo: '<path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/>',
+  plano: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  voltar: '<path d="m14.5 5-7 7 7 7"/>',
+  seta: '<path d="m9.5 5 7 7-7 7"/>',
+  compartilhar: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/>',
+  editar: '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  engrenagem: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  somOn: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+  somOff: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/>',
+  video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10.5 5-3v9l-5-3z"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  lixo: '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/>',
+  relogio: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  nota: '<path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4"/>',
+  escudo: '<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/>',
+  sair: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/>',
+  pessoa: '<circle cx="12" cy="8" r="4.2"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>'
+};
+const ic = (n, t = 22) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+
+/* ---------- Listas fixas (as mesmas do banco) ---------- */
+const ETAPAS = [
+  { id: 'ei', nome: 'Ed. Infantil', curto: 'Ed. Infantil' },
+  { id: 'ef1', nome: 'Fundamental I', curto: 'Fund. I' },
+  { id: 'ef2', nome: 'Fundamental II', curto: 'Fund. II' },
+  { id: 'em', nome: 'Ensino Médio', curto: 'Ens. Médio' }
+];
+const TEMAS = [
+  { id: 'popular', nome: 'Popular Brasileira' },
+  { id: 'urbanas', nome: 'Danças Urbanas' },
+  { id: 'contemporanea', nome: 'Contemporânea' },
+  { id: 'cirandas', nome: 'Cirandas Infantis' },
+  { id: 'salao', nome: 'Salão & Regional' },
+  { id: 'ritmicos', nome: 'Jogos Rítmicos' }
+];
+const ABORDAGENS = [
+  { id: 'exploracao', nome: 'Exploração do movimento' },
+  { id: 'improvisacao', nome: 'Improvisação' },
+  { id: 'criacao', nome: 'Criação' },
+  { id: 'composicao', nome: 'Composição' },
+  { id: 'expressao', nome: 'Expressão corporal' },
+  { id: 'contexto', nome: 'Contextualização histórica e cultural' },
+  { id: 'tecnica', nome: 'Técnica' },
+  { id: 'coreografia', nome: 'Coreografia' }
+];
+const BNCC = [
+  { cod: 'EI02CG01', etapa: 'ei', ano: 'Crianças bem pequenas', txt: 'Apropriar-se de gestos e movimentos de sua cultura no cuidado de si e nos jogos e brincadeiras.' },
+  { cod: 'EI02CG03', etapa: 'ei', ano: 'Crianças bem pequenas', txt: 'Explorar formas de deslocamento no espaço (pular, saltar, dançar), combinando movimentos e seguindo orientações.' },
+  { cod: 'EI03CG01', etapa: 'ei', ano: 'Crianças pequenas', txt: 'Criar com o corpo formas diversificadas de expressão de sentimentos, sensações e emoções, tanto nas situações do cotidiano quanto em brincadeiras, dança, teatro, música.' },
+  { cod: 'EI03CG03', etapa: 'ei', ano: 'Crianças pequenas', txt: 'Criar movimentos, gestos, olhares e mímicas em brincadeiras, jogos e atividades artísticas como dança, teatro e música.' },
+  { cod: 'EF12EF11', etapa: 'ef1', ano: '1º e 2º ano', txt: 'Experimentar e fruir diferentes danças do contexto comunitário e regional (rodas cantadas, brincadeiras rítmicas e expressivas), e recriá-las, respeitando as diferenças individuais e de desempenho corporal.' },
+  { cod: 'EF12EF12', etapa: 'ef1', ano: '1º e 2º ano', txt: 'Identificar os elementos constitutivos (ritmo, espaço, gestos) das danças do contexto comunitário e regional, valorizando e respeitando as manifestações de diferentes culturas.' },
+  { cod: 'EF35EF09', etapa: 'ef1', ano: '3º ao 5º ano', txt: 'Experimentar, recriar e fruir danças populares do Brasil e do mundo e danças de matriz indígena e africana, valorizando e respeitando os diferentes sentidos e significados dessas danças em suas culturas de origem.' },
+  { cod: 'EF35EF10', etapa: 'ef1', ano: '3º ao 5º ano', txt: 'Comparar e identificar os elementos constitutivos comuns e diferentes (ritmo, espaço, gestos) em danças populares do Brasil e do mundo e danças de matriz indígena e africana.' },
+  { cod: 'EF35EF11', etapa: 'ef1', ano: '3º ao 5º ano', txt: 'Formular e utilizar estratégias para a execução de elementos constitutivos das danças populares do Brasil e do mundo, e das danças de matriz indígena e africana.' },
+  { cod: 'EF35EF12', etapa: 'ef1', ano: '3º ao 5º ano', txt: 'Identificar situações de injustiça e preconceito geradas e/ou presentes no contexto das danças e demais práticas corporais e discutir alternativas para superá-las.' },
+  { cod: 'EF67EF11', etapa: 'ef2', ano: '6º e 7º ano', txt: 'Experimentar, fruir e recriar danças urbanas, identificando seus elementos constitutivos (ritmo, espaço, gestos).' },
+  { cod: 'EF67EF12', etapa: 'ef2', ano: '6º e 7º ano', txt: 'Planejar e utilizar estratégias para aprender elementos constitutivos das danças urbanas.' },
+  { cod: 'EF67EF13', etapa: 'ef2', ano: '6º e 7º ano', txt: 'Diferenciar as danças urbanas das demais manifestações da dança, valorizando e respeitando os sentidos e significados atribuídos a eles por diferentes grupos sociais.' },
+  { cod: 'EF89EF12', etapa: 'ef2', ano: '8º e 9º ano', txt: 'Experimentar, fruir e recriar danças de salão, valorizando a diversidade cultural e respeitando a tradição dessas culturas.' },
+  { cod: 'EF89EF13', etapa: 'ef2', ano: '8º e 9º ano', txt: 'Planejar e utilizar estratégias para se apropriar dos elementos constitutivos (ritmo, espaço, gestos) das danças de salão.' },
+  { cod: 'EF89EF14', etapa: 'ef2', ano: '8º e 9º ano', txt: 'Discutir estereótipos e preconceitos relativos às danças de salão e demais práticas corporais e propor alternativas para sua superação.' },
+  { cod: 'EF89EF15', etapa: 'ef2', ano: '8º e 9º ano', txt: 'Analisar as características (ritmos, gestos, coreografias e músicas) das danças de salão, bem como suas transformações históricas e os grupos de origem.' },
+  { cod: 'EM13LGG501', etapa: 'em', ano: 'Linguagens', txt: 'Selecionar e utilizar movimentos corporais de forma consciente e intencional para interagir socialmente em práticas corporais, de modo a estabelecer relações construtivas, empáticas, éticas e de respeito às diferenças.' },
+  { cod: 'EM13LGG502', etapa: 'em', ano: 'Linguagens', txt: 'Analisar criticamente preconceitos, estereótipos e relações de poder presentes nas práticas corporais, adotando posicionamento contrário a qualquer manifestação de injustiça e desrespeito a direitos humanos e valores democráticos.' },
+  { cod: 'EM13LGG503', etapa: 'em', ano: 'Linguagens', txt: 'Vivenciar práticas corporais e significá-las em seu projeto de vida, como forma de autoconhecimento, autocuidado com o corpo e com a saúde, socialização e entretenimento.' }
+];
+
+/* ---------- Acesso ao Supabase (toda conversa com o banco passa por aqui) ---------- */
+function criarApi() {
+  const sb = window.supabase.createClient(CONFIG.url, CONFIG.chave);
+  const CAMPOS = 'id,autor_id,titulo,descricao,objetivo,passos,etapa,tema,abordagens,bncc,publico,materiais,avaliacao,referencias,palavras,video_path,capa_path,duracao_seg,status,motivo_recusa,criado_em,autor:perfis(id,nome,usuario,formacao),contagem:contagens(salvamentos)';
+  const PERFIL = 'id,nome,usuario,formacao,apresentacao';
+  const ok = ({ data, error }) => { if (error) throw error; return data; };
+  return {
+    async sessao() { return ok(await sb.auth.getSession()).session; },
+    aoMudarSessao(fn) { sb.auth.onAuthStateChange((evento, s) => fn(evento, s)); },
+    async entrar(email, senha) { return ok(await sb.auth.signInWithPassword({ email, password: senha })).session; },
+    async cadastrar({ nome, formacao, email, senha }) {
+      return ok(await sb.auth.signUp({ email, password: senha, options: { data: { nome, formacao } } })).session;
+    },
+    async sair() { await sb.auth.signOut(); },
+    async perfil(id) { return ok(await sb.from('perfis').select(PERFIL).eq('id', id).single()); },
+    async salvarPerfil(id, campos) { return ok(await sb.from('perfis').update(campos).eq('id', id).select(PERFIL).single()); },
+    async ehModerador() { const r = await sb.rpc('eh_moderador'); return !r.error && r.data === true; },
+    async aulas() { return ok(await sb.from('aulas').select(CAMPOS).order('criado_em', { ascending: false }).limit(300)); },
+    async salvos() { return ok(await sb.from('salvos').select('aula_id,nota,criado_em')); },
+    async salvar(aulaId) { const r = await sb.from('salvos').insert({ aula_id: aulaId }); if (r.error && r.error.code !== '23505') throw r.error; },
+    async removerSalvo(aulaId) { ok(await sb.from('salvos').delete().eq('aula_id', aulaId)); },
+    async anotar(aulaId, nota) { ok(await sb.from('salvos').update({ nota }).eq('aula_id', aulaId)); },
+    async links(bucket, caminhos) {
+      const lista = ok(await sb.storage.from(bucket).createSignedUrls(caminhos, 21600)) || [];
+      const m = {};
+      lista.forEach((d, i) => { if (d && d.signedUrl && !d.error) m[d.path || caminhos[i]] = d.signedUrl; });
+      return m;
+    },
+    async enviar(bucket, caminho, arquivo, tipo) {
+      /* garante o tipo certo do arquivo, mesmo quando o celular não informa */
+      const corpo = arquivo.type === tipo ? arquivo : new Blob([arquivo], { type: tipo });
+      ok(await sb.storage.from(bucket).upload(caminho, corpo, { contentType: tipo, upsert: false, cacheControl: '31536000' }));
+    },
+    async apagarArquivos(bucket, caminhos) { if (caminhos.length) ok(await sb.storage.from(bucket).remove(caminhos)); },
+    async criarAula(campos) { return ok(await sb.from('aulas').insert(campos).select(CAMPOS).single()); },
+    async editarAula(id, campos) { return ok(await sb.from('aulas').update(campos).eq('id', id).select(CAMPOS).single()); },
+    async apagarAula(id) { ok(await sb.from('aulas').delete().eq('id', id)); },
+    async moderar(id, status, motivo) { return ok(await sb.from('aulas').update({ status, motivo_recusa: motivo || null }).eq('id', id).select(CAMPOS).single()); }
+  };
+}
+const api = window.__API_TESTE__ || criarApi();
+
+/* ---------- Estado do app ---------- */
+let sessao = null, eu = null, moderador = false, carregado = false, ultimaCarga = 0, carregando = null;
+let AULAS = [];
+let SALVOS = new Map();
+const LINKS = { videos: new Map(), capas: new Map() };
+
+/* ---------- Ajudantes ---------- */
+const nomeDe = (lista, id) => (lista.find(x => x.id === id) || {}).nome || '';
+const etapa = id => ETAPAS.find(e => e.id === id) || { nome: '', curto: '' };
+const hab = cod => BNCC.find(b => b.cod === cod);
+const aula = id => AULAS.find(a => a.id === id);
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const durTxt = s => { s = Math.round(s || 0); return s >= 60 ? (s % 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s / 60} min`) : `${s} s`; };
+const mb = b => `${(b / 1048576).toFixed(b < 10485760 ? 1 : 0).replace('.', ',')} MB`;
+const quando = t => { const d = Math.floor((Date.now() - t) / DIA); return d <= 0 ? 'hoje' : d === 1 ? 'ontem' : `há ${d} dias`; };
+const textoSalv = n => n === 0 ? 'Ainda ninguém salvou este plano' : n === 1 ? '1 professor salvou este plano' : `${n} professores salvaram este plano`;
+const iniciais = nome => {
+  const p = String(nome || '').replace(/^\s*(prof(essor(a)?|a)?\.?|\(a\))\s+/i, '').split(/\s+/).filter(w => w && /\p{L}/u.test(w));
+  return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
+};
+const meu = a => !!sessao && a.autor === sessao.user.id;
+const visiveis = () => AULAS.filter(a => a.status === 'aprovado' || (meu(a) && a.status === 'pendente')).sort((a, b) => b.criado - a.criado);
+const urlDe = (bucket, p) => { const l = p && LINKS[bucket].get(p); return l && l.ate > Date.now() ? l.url : ''; };
+const capaDe = a => a.capaLocal || urlDe('capas', a.capa_path);
+const thumb = a => { const u = capaDe(a); return u ? `<img class="thumb" src="${esc(u)}" alt="" loading="lazy">` : `<span class="thumb">${ic('play')}</span>`; };
+const novoId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+
+function normalizar(r) {
+  const c = Array.isArray(r.contagem) ? r.contagem[0] : r.contagem;
+  return {
+    id: r.id, autor: r.autor_id,
+    autorInfo: r.autor || { nome: 'Professor(a)', usuario: null, formacao: null },
+    titulo: r.titulo, descricao: r.descricao, objetivo: r.objetivo, passos: r.passos || [],
+    etapa: r.etapa, tema: r.tema, abordagens: r.abordagens || [], bncc: r.bncc || [],
+    publico: r.publico || '', materiais: r.materiais || '', avaliacao: r.avaliacao || '', referencias: r.referencias || '',
+    palavras: r.palavras || [], video_path: r.video_path, capa_path: r.capa_path, dur: r.duracao_seg || 0,
+    status: r.status, motivo: r.motivo_recusa || '', criado: Date.parse(r.criado_em) || Date.now(),
+    salvamentos: c ? c.salvamentos : 0
+  };
+}
+function substituir(nova) {
+  const i = AULAS.findIndex(a => a.id === nova.id);
+  if (i >= 0) {
+    const velha = AULAS[i];
+    if (velha.video_path === nova.video_path && velha.videoLocal) nova.videoLocal = velha.videoLocal;
+    if (velha.capa_path === nova.capa_path && velha.capaLocal) nova.capaLocal = velha.capaLocal;
+    AULAS[i] = nova;
+  } else AULAS.push(nova);
+}
+
+async function garantirLinks(bucket, caminhos) {
+  const agora = Date.now(), mapa = LINKS[bucket];
+  const faltam = [...new Set(caminhos.filter(Boolean))].filter(p => { const l = mapa.get(p); return !l || l.ate < agora + 300000; });
+  for (let i = 0; i < faltam.length; i += 100) {
+    const lote = faltam.slice(i, i + 100);
+    const m = await api.links(bucket, lote);
+    lote.forEach(p => { if (m[p]) mapa.set(p, { url: m[p], ate: agora + 21000000 }); });
+  }
+}
+
+function msgErro(e) {
+  const m = String((e && (e.message || e.error_description || e.msg)) || e || '');
+  if (/invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+  if (/already registered|already been registered|user already exists/i.test(m)) return 'Já existe uma conta com este e-mail. Tente entrar.';
+  if (/password should be|weak password|password is too short/i.test(m)) return 'A senha precisa ter pelo menos 8 caracteres.';
+  if (/rate limit|too many requests/i.test(m)) return 'Muitas tentativas seguidas. Espere um minuto e tente de novo.';
+  if (/not confirmed/i.test(m)) return 'Este e-mail ainda não foi confirmado.';
+  if (/unable to validate email|invalid.*email|email.*invalid/i.test(m)) return 'Confira o e-mail digitado.';
+  if (/failed to fetch|networkerror|network request failed|load failed|fetch failed/i.test(m)) return 'Sem conexão com o servidor. Confira sua internet e tente de novo.';
+  if (/maximum allowed size|payload too large|too large/i.test(m)) return `O arquivo passa do limite de ${CONFIG.limiteMB} MB.`;
+  if (/mime/i.test(m)) return 'Formato de vídeo não aceito. Use MP4 ou MOV.';
+  if (/BNCC|pasta do próprio autor|Cada passo|palavra-chave/.test(m)) return m;
+  if (/row-level security|permission denied|violates/i.test(m)) return 'Você não tem permissão para fazer isso.';
+  if (/jwt|refresh token|session/i.test(m)) return 'Sua sessão expirou. Saia e entre de novo.';
+  return 'Algo deu errado. Tente de novo em instantes.';
+}
+
+/* ---------- Carregar os dados de quem entrou ---------- */
+function carregarTudo() {
+  if (carregando) return carregando;
+  carregando = (async () => {
+    const uid = sessao.user.id;
+    const [perfil, mod, linhas, salvos] = await Promise.all([
+      api.perfil(uid).catch(() => null), api.ehModerador(), api.aulas(), api.salvos()
+    ]);
+    const meta = sessao.user.user_metadata || {};
+    eu = perfil || { id: uid, nome: meta.nome || 'Professor(a)', usuario: null, formacao: meta.formacao || null, apresentacao: null, semPerfil: true };
+    moderador = mod;
+    const locais = new Map(AULAS.map(a => [a.id, a]));
+    AULAS = linhas.map(normalizar);
+    AULAS.forEach(a => { const v = locais.get(a.id); if (v) { if (v.videoLocal && v.video_path === a.video_path) a.videoLocal = v.videoLocal; if (v.capaLocal && v.capa_path === a.capa_path) a.capaLocal = v.capaLocal; } });
+    SALVOS = new Map(salvos.map(s => [s.aula_id, { nota: s.nota || '', quando: Date.parse(s.criado_em) || Date.now() }]));
+    await garantirLinks('capas', AULAS.map(a => a.capa_path)).catch(() => {});
+    carregado = true; ultimaCarga = Date.now();
+  })().finally(() => { carregando = null; });
+  return carregando;
+}
+function limparDados() {
+  eu = null; moderador = false; carregado = false; AULAS = []; SALVOS = new Map();
+  LINKS.videos.clear(); LINKS.capas.clear(); fs = null;
+}
+
+/* ---------- Navegação ---------- */
+const app = $('#app'), barra = $('#barra'), folha = $('#folha');
+let rotaAnterior = 'inicio', feedIndice = 0, somLigado = false, obs = null, vez = 0;
+const filtro = { q: '', etapa: null, tema: null, abord: null };
+let filtroSalvos = null, modoEntrar = 'entrar';
+let fs = null; /* estado do formulário de aula */
+
+const rotaAtual = () => decodeURIComponent(location.hash.slice(1)) || 'inicio';
+function ir(r) { if (rotaAtual() === r) render(); else location.hash = r; }
+window.addEventListener('hashchange', render);
+
+async function render() {
+  const minhaVez = ++vez;
+  const r = rotaAtual();
+  if (obs) { obs.disconnect(); obs = null; }
+  document.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (e) {} });
+  fecharFolha();
+  if (!sessao) {
+    barra.hidden = true;
+    /* não redesenha a tela de entrada à toa: preserva o que já foi digitado */
+    if (!$('#form-entrar') || app.dataset.modo !== modoEntrar) {
+      app.innerHTML = telaEntrar();
+      app.dataset.modo = modoEntrar;
+      ligarEntrar();
+    }
+    return;
+  }
+  app.dataset.modo = '';
+  if (!carregado) {
+    barra.hidden = true;
+    app.innerHTML = '<div class="splash"><b>Dança na Palma da Mão</b><span>Saberes em movimento</span><small>Carregando aulas…</small></div>';
+    try { await carregarTudo(); }
+    catch (e) {
+      if (minhaVez !== vez) return;
+      app.innerHTML = `<div class="splash"><b>Não consegui carregar as aulas</b><small>${esc(msgErro(e))}</small><button type="button" class="btn p largo" data-acao="recarregar">Tentar de novo</button></div>`;
+      return;
+    }
+    if (minhaVez !== vez) return;
+  }
+  let html, aba = null;
+  if (r === 'buscar') { html = telaBuscar(); aba = 'buscar'; }
+  else if (r === 'salvos') { html = telaSalvos(); aba = 'salvos'; }
+  else if (r === 'perfil') { html = telaPerfil(); aba = 'perfil'; }
+  else if (r === 'moderacao') html = moderador ? telaModeracao() : telaFicha(null);
+  else if (r === 'nova') html = telaForm(null);
+  else if (r.startsWith('editar-')) { const a = aula(r.slice(7)); html = a && meu(a) ? telaForm(a) : telaFicha(null); }
+  else if (r.startsWith('aula-')) html = telaFicha(aula(r.slice(5)));
+  else { html = telaInicio(); aba = 'inicio'; }
+  app.innerHTML = html;
+  barra.hidden = !aba;
+  barra.querySelectorAll('.abas a').forEach(a => a.setAttribute('aria-current', a.dataset.aba === aba ? 'page' : 'false'));
+  if (aba === 'inicio') ligarFeed(); else window.scrollTo(0, 0);
+  if (r === 'buscar') ligarBusca();
+  if (r === 'nova' || r.startsWith('editar-')) ligarForm();
+  if (r.startsWith('aula-') || r === 'moderacao') prepararVideos();
+  if (!r.startsWith('aula-')) rotaAnterior = r;
+}
+
+/* ---------- Entrar / Criar conta ---------- */
+function campo(id, rot, obrig, tipo, val, ph, max, auto) {
+  const v = esc(val || '');
+  const extra = auto ? ` autocomplete="${auto}"` : '';
+  let entrada;
+  if (tipo === 'textarea') entrada = `<textarea id="f-${id}" placeholder="${esc(ph)}" maxlength="${max}">${v}</textarea>`;
+  else {
+    const t = tipo === 'email' ? 'email' : tipo === 'password' ? 'password' : 'text';
+    const mais = t === 'email' ? ' inputmode="email" autocapitalize="off" spellcheck="false"' : '';
+    entrada = `<input type="${t}" id="f-${id}" value="${v}" placeholder="${esc(ph)}" maxlength="${max}"${extra}${mais}>`;
+  }
+  return `<label class="campo"><span>${esc(rot)}${obrig ? ' <i>*</i>' : ' <em>(opcional)</em>'}</span>${entrada}<span class="erro" id="e-${id}"></span></label>`;
+}
+function telaEntrar() {
+  const criar = modoEntrar === 'criar';
+  return `<div class="tela entrar">
+    <div class="marca-grande"><span class="logo">${ic('playCheio', 34)}</span><h1>Dança na Palma da Mão</h1><p>Saberes em movimento</p></div>
+    <p class="intro">Um espaço para professores de Educação Física compartilharem intervenções pedagógicas de dança.</p>
+    <div class="abas-entrar" role="tablist">
+      <button type="button" role="tab" data-acao="modo" data-v="entrar" aria-selected="${!criar}">Entrar</button>
+      <button type="button" role="tab" data-acao="modo" data-v="criar" aria-selected="${criar}">Criar conta</button>
+    </div>
+    <form id="form-entrar" novalidate>
+      ${criar ? campo('nome', 'Seu nome', true, 'input', '', 'Como os colegas vão te ver. Ex.: Profa. Ana Souza', 80, 'name') + campo('formacao', 'Formação ou área', false, 'input', '', 'Ex.: Educação Física Escolar', 80) : ''}
+      ${campo('email', 'E-mail', true, 'email', '', 'seu@email.com', 120, 'email')}
+      ${campo('senha', 'Senha', true, 'password', '', criar ? 'Pelo menos 8 caracteres' : 'Sua senha', 72, criar ? 'new-password' : 'current-password')}
+      ${criar ? '<label class="check"><input type="checkbox" id="aceite"><span>Li e concordo com os <button type="button" class="link-inline" data-acao="termos">termos do piloto</button>.</span></label><p class="erro" id="e-aceite"></p>' : ''}
+      <p class="erro" id="e-geral" role="alert"></p>
+      <button class="btn p largo" type="submit" id="btn-entrar">${criar ? 'Criar conta' : 'Entrar'}</button>
+    </form>
+    ${criar ? '' : `<p class="dica centro">Esqueceu a senha? Escreva para ${esc(CONFIG.contato)}.</p>`}
+  </div>`;
+}
+function ligarEntrar() {
+  const form = $('#form-entrar');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const criar = modoEntrar === 'criar';
+    const val = id => (($('#f-' + id) || {}).value || '').trim();
+    const d = { nome: val('nome'), formacao: val('formacao'), email: val('email').toLowerCase(), senha: ($('#f-senha') || {}).value || '' };
+    ['nome', 'email', 'senha', 'aceite', 'geral'].forEach(id => erro(id, ''));
+    let falhou = false;
+    const marca = (id, msg) => { erro(id, msg); falhou = true; };
+    if (criar && d.nome.length < 2) marca('nome', 'Escreva o seu nome.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) marca('email', 'Confira o e-mail digitado.');
+    if (criar ? d.senha.length < 8 : !d.senha) marca('senha', criar ? 'A senha precisa ter pelo menos 8 caracteres.' : 'Digite a sua senha.');
+    if (criar && !$('#aceite').checked) marca('aceite', 'Para criar a conta, é preciso concordar com os termos do piloto.');
+    if (falhou) return;
+    const btn = $('#btn-entrar'), texto = btn.textContent;
+    btn.disabled = true; btn.textContent = criar ? 'Criando conta…' : 'Entrando…';
+    try {
+      const s = criar ? await api.cadastrar(d) : await api.entrar(d.email, d.senha);
+      if (!s) { erro('geral', 'Conta criada! Confira o seu e-mail para confirmar o cadastro e depois entre.'); btn.disabled = false; btn.textContent = texto; return; }
+      sessao = s; limparDados();
+      if (criar) aviso('Conta criada. Boas-vindas!');
+      render(); /* mantém o endereço: quem abriu o link de uma aula cai nela depois de entrar */
+    } catch (err) {
+      erro('geral', msgErro(err));
+      btn.disabled = false; btn.textContent = texto;
+    }
+  });
+}
+function abrirTermos() {
+  abrirFolha(`<h3>Termos do piloto</h3>
+    <p class="dica">O Dança na Palma da Mão é o produto de um Trabalho de Conclusão de Curso de Licenciatura em Educação Física da Universidade Estadual de Londrina (UEL). Nesta fase de testes:</p>
+    <ul>
+      <li>Guardamos o seu nome, e-mail e formação, e as aulas e vídeos que você publicar.</li>
+      <li>Esses dados servem para que professores cadastrados encontrem e adaptem intervenções pedagógicas, e para a pesquisa do TCC.</li>
+      <li>Só professores com login veem as aulas, e toda publicação passa por moderação antes de aparecer no feed.</li>
+      <li>Ao publicar, você declara ter autorização de uso de imagem de todas as pessoas do vídeo e, no caso de crianças e adolescentes, de seus responsáveis.</li>
+      <li>Você pode editar ou excluir as suas aulas quando quiser e pedir a exclusão da conta pelo e-mail ${esc(CONFIG.contato)}.</li>
+      <li>Os dados ficam no Supabase, em servidores em São Paulo.</li>
+    </ul>
+    <button type="button" class="btn p largo" data-acao="fechar-folha">Entendi</button>`);
+}
+
+/* ---------- Início: feed vertical ---------- */
+function telaInicio() {
+  const lista = visiveis();
+  if (!lista.length) return `<div class="feed-vazio"><span class="logo" style="margin:0 auto">${ic('playCheio', 34)}</span><b>Ainda não há aulas publicadas</b><p>Que tal ser a primeira pessoa a compartilhar uma intervenção? Toque no + para publicar.</p><a class="btn p largo" href="#nova">Publicar uma aula</a></div>`;
+  return `<header class="topo"><div class="marca"><b>Dança na Palma da Mão</b><small>Saberes em movimento</small></div>
+    <div class="topo-dir"><span class="dur" id="dur"></span><button class="som" id="som" type="button" aria-label="${somLigado ? 'Desligar som' : 'Ligar som'}">${ic(somLigado ? 'somOn' : 'somOff')}</button></div></header>
+    <div class="feed" id="feed">${lista.map(clipHtml).join('')}</div>`;
+}
+function clipHtml(a, i) {
+  const p = a.autorInfo, capa = capaDe(a), s = SALVOS.has(a.id);
+  return `<section class="clip" data-id="${esc(a.id)}" data-dur="${a.dur}">
+    <video data-path="${esc(a.video_path)}"${capa ? ` poster="${esc(capa)}"` : ''} muted playsinline loop preload="none"></video>
+    <div class="sombra"></div>
+    <span class="pausa">${ic('playCheio', 34)}</span>
+    ${i === 0 ? '<span class="deslize">Deslize para cima para ver a próxima aula</span>' : ''}
+    <div class="lado">
+      <button type="button" class="acao" data-acao="salvar" data-id="${esc(a.id)}" aria-pressed="${s}" aria-label="Salvar aula"><span class="bola">${ic('salvo')}</span><span class="n">${a.salvamentos}</span></button>
+      <a class="acao" href="#aula-${esc(a.id)}" aria-label="Abrir o plano da aula"><span class="bola">${ic('plano')}</span>Plano</a>
+    </div>
+    <div class="info">
+      ${a.status !== 'aprovado' ? '<span class="status pend">Em análise · só você vê</span>' : ''}
+      <div class="tags"><span class="tag v">${esc(etapa(a.etapa).curto)}</span><span class="tag">${esc(nomeDe(TEMAS, a.tema))}</span>${a.bncc[0] ? `<span class="tag">${esc(a.bncc[0])}</span>` : ''}</div>
+      <h2>${esc(a.titulo)}</h2>
+      <p>${esc(a.descricao)}</p>
+      <div class="autor"><span class="av p">${esc(iniciais(p.nome))}</span>${esc(p.nome)}</div>
+    </div>
+  </section>`;
+}
+async function prepararVideo(v) {
+  if (!v || v.getAttribute('src')) return v;
+  const a = aula(v.closest('[data-id]') ? v.closest('[data-id]').dataset.id : '');
+  if (a && a.videoLocal) { v.src = a.videoLocal; return v; }
+  const p = v.dataset.path;
+  try { await garantirLinks('videos', [p]); } catch (e) { return v; }
+  const u = urlDe('videos', p);
+  if (u && !v.getAttribute('src')) v.src = u;
+  return v;
+}
+function ligarFeed() {
+  const feed = $('#feed');
+  if (!feed) return;
+  const clips = [...feed.children];
+  feedIndice = Math.max(0, Math.min(feedIndice, clips.length - 1));
+  feed.scrollTop = feedIndice * feed.clientHeight;
+  $('#dur').textContent = durTxt(+clips[feedIndice].dataset.dur);
+  obs = new IntersectionObserver(entradas => {
+    entradas.forEach(en => {
+      const v = en.target.querySelector('video');
+      if (en.isIntersecting && en.intersectionRatio >= 0.6) {
+        const idx = clips.indexOf(en.target);
+        feedIndice = idx;
+        $('#dur').textContent = durTxt(+en.target.dataset.dur);
+        prepararVideo(v).then(() => { if (feedIndice === idx && obs) tocar(v); });
+        const prox = clips[idx + 1];
+        if (prox) prepararVideo(prox.querySelector('video')).then(pv => { if (pv) pv.preload = 'auto'; });
+        if (idx > 0) { const d = feed.querySelector('.deslize'); if (d) d.remove(); }
+      } else {
+        v.pause();
+      }
+    });
+  }, { root: feed, threshold: [0, 0.6, 1] });
+  clips.forEach(c => obs.observe(c));
+  $('#som').addEventListener('click', () => {
+    somLigado = !somLigado;
+    const b = $('#som');
+    b.innerHTML = ic(somLigado ? 'somOn' : 'somOff');
+    b.setAttribute('aria-label', somLigado ? 'Desligar som' : 'Ligar som');
+    const v = clips[feedIndice] && clips[feedIndice].querySelector('video');
+    if (v && v.getAttribute('src')) tocar(v);
+  });
+}
+function tocar(v) {
+  v.muted = !somLigado;
+  const p = v.play();
+  if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
+  const c = v.closest('.clip');
+  if (c) c.classList.remove('pausado');
+}
+function prepararVideos() { document.querySelectorAll('#app video[data-path]').forEach(v => prepararVideo(v)); }
+
+/* ---------- Ficha da aula (Orientações) ---------- */
+const btnVoltar = () => `<button type="button" class="icone-btn" data-acao="voltar" aria-label="Voltar">${ic('voltar')}</button>`;
+function telaFicha(a) {
+  if (!a || !(a.status === 'aprovado' || meu(a) || moderador)) return `<div class="tela"><div class="barra-topo">${btnVoltar()}<span></span><span></span></div><p class="vazio">Esta aula não foi encontrada ou está em revisão.</p></div>`;
+  const p = a.autorInfo, s = SALVOS.has(a.id);
+  const card = (t, v) => v ? `<div class="card"><h4>${t}</h4><p>${esc(v)}</p></div>` : '';
+  const capa = capaDe(a);
+  const st = a.status === 'pendente' ? '<span class="status pend">Em análise · só você vê</span>' : a.status === 'recusado' ? '<span class="status rec">Recusada</span>' : '';
+  return `<div class="tela ficha" data-id="${esc(a.id)}">
+    <div class="barra-topo">${btnVoltar()}<div class="centro"><b>Orientações</b></div><span></span></div>
+    <div class="autor-linha"><span class="av m">${esc(iniciais(p.nome))}</span><div><b>${esc(p.nome)}</b><div class="sub">${p.usuario ? `<small>@${esc(p.usuario)}</small>` : ''}${p.formacao ? `<span class="tag">${esc(p.formacao)}</span>` : ''}</div></div></div>
+    <p class="meta">${textoSalv(a.salvamentos)}</p>
+    ${st}
+    ${a.status === 'recusado' && a.motivo ? `<p class="motivo">Motivo da moderação: ${esc(a.motivo)}</p>` : ''}
+    <div class="midia"><video data-path="${esc(a.video_path)}"${capa ? ` poster="${esc(capa)}"` : ''} controls playsinline preload="metadata"></video></div>
+    <h1 class="titulo">${esc(a.titulo)}</h1>
+    <div class="tags"><span class="tag v">${esc(etapa(a.etapa).nome)}</span><span class="tag">${esc(nomeDe(TEMAS, a.tema))}</span>${a.bncc.map(c => `<span class="tag">${esc(c)}</span>`).join('')}<span class="tag">${ic('relogio', 14)} ${durTxt(a.dur)}</span></div>
+    <section class="bloco"><h3>Abordagens pedagógicas</h3><div class="tags">${a.abordagens.map(id => `<span class="tag ab">${esc(nomeDe(ABORDAGENS, id))}</span>`).join('')}</div></section>
+    <section class="bloco"><h3>Orientações pedagógicas</h3>
+      ${card('Objetivo pedagógico', a.objetivo)}
+      ${card('Descrição da intervenção', a.descricao)}
+      <div class="card"><h4>Como realizar</h4><ol class="passos">${a.passos.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+      ${card('Público indicado', [etapa(a.etapa).nome, a.publico].filter(Boolean).join(' · '))}
+      ${card('Materiais necessários', a.materiais)}
+      ${card('Avaliação da aprendizagem', a.avaliacao)}
+    </section>
+    ${a.bncc.length ? `<section class="bloco"><h3>Habilidades da BNCC</h3>${a.bncc.map(c => { const h = hab(c); return `<div class="hab"><b>${esc(c)}</b>${h ? ` <span class="suave">· ${esc(h.ano)}</span><p>${esc(h.txt)}</p>` : ''}</div>`; }).join('')}</section>` : ''}
+    ${a.referencias ? `<section class="bloco"><h3>Referências</h3>${card('Para aprofundar', a.referencias)}</section>` : ''}
+    ${a.palavras.length ? `<section class="bloco"><h3>Palavras-chave</h3><div class="tags">${a.palavras.map(w => `<span class="tag">${esc(w)}</span>`).join('')}</div></section>` : ''}
+  </div>
+  <div class="acoes-fixas">
+    <button type="button" class="icone-btn" data-acao="compartilhar" data-id="${esc(a.id)}" aria-label="Copiar link da aula">${ic('compartilhar')}</button>
+    <button type="button" class="btn${s ? '' : ' p'}" data-acao="salvar" data-id="${esc(a.id)}" aria-pressed="${s}">${s ? ic('check', 18) + ' Salvo' : ic('salvo', 18) + ' Salvar'}</button>
+    ${meu(a) ? `<a class="icone-btn" href="#editar-${esc(a.id)}" aria-label="Editar aula">${ic('editar')}</a>` : '<span></span>'}
+  </div>`;
+}
+
+/* ---------- Buscar (Explorar) ---------- */
+const chipFiltro = (g, id, nome) => `<button type="button" class="chip" data-acao="filtro" data-g="${g}" data-v="${id}" aria-pressed="${filtro[g] === id}">${esc(nome)}</button>`;
+function telaBuscar() {
+  return `<div class="tela">
+    <header class="cab"><h1>Explorar</h1><p>Encontre aulas por tema, etapa e abordagem</p></header>
+    <label class="busca">${ic('busca', 20)}<input id="q" type="search" placeholder="Buscar dança, tema ou habilidade BNCC" value="${esc(filtro.q)}" aria-label="Buscar aulas" enterkeyhint="search" autocomplete="off"></label>
+    <div class="chips rolar" role="group" aria-label="Etapa escolar">${ETAPAS.map(e => chipFiltro('etapa', e.id, e.nome)).join('')}</div>
+    <h3 class="sec">Temas</h3>
+    <div class="chips" role="group" aria-label="Tema">${TEMAS.map(t => chipFiltro('tema', t.id, t.nome)).join('')}</div>
+    <h3 class="sec">Abordagens pedagógicas</h3>
+    <div class="chips" role="group" aria-label="Abordagem pedagógica">${ABORDAGENS.map(t => chipFiltro('abord', t.id, t.nome)).join('')}</div>
+    <div id="resultado">${listaBusca()}</div>
+  </div>`;
+}
+const indice = a => norm([a.titulo, a.descricao, a.objetivo, a.palavras.join(' '), a.bncc.join(' '), nomeDe(TEMAS, a.tema), a.abordagens.map(x => nomeDe(ABORDAGENS, x)).join(' '), etapa(a.etapa).nome, a.autorInfo.nome].join(' '));
+const itemLista = a => `<a class="item" href="#aula-${esc(a.id)}">${thumb(a)}<span><span class="rot">${esc(etapa(a.etapa).nome)}${a.bncc[0] ? ` <span>· ${esc(a.bncc[0])}</span>` : ''}</span><b>${esc(a.titulo)}</b><small>${esc(a.autorInfo.nome)}</small></span>${ic('seta', 18)}</a>`;
+function listaBusca() {
+  const termos = norm(filtro.q).split(/\s+/).filter(Boolean);
+  const ativo = termos.length || filtro.etapa || filtro.tema || filtro.abord;
+  const res = visiveis().filter(a =>
+    (!filtro.etapa || a.etapa === filtro.etapa) &&
+    (!filtro.tema || a.tema === filtro.tema) &&
+    (!filtro.abord || a.abordagens.includes(filtro.abord)) &&
+    (!termos.length || termos.every(t => indice(a).includes(t))));
+  const titulo = ativo ? (res.length === 1 ? '1 aula encontrada' : `${res.length} aulas encontradas`) : (res.length ? 'Aulas recentes' : 'Nenhuma aula publicada ainda');
+  return `<div class="linha-sec"><h3 class="sec">${titulo}</h3>${ativo ? '<button type="button" class="link" data-acao="limpar-filtros">Limpar filtros</button>' : ''}</div>
+    ${res.length ? `<div class="lista">${res.map(itemLista).join('')}</div>` : (ativo ? '<p class="vazio">Nenhuma aula encontrada. Tente outro termo ou filtro.</p>' : '')}`;
+}
+function ligarBusca() {
+  const q = $('#q');
+  q.addEventListener('input', () => { filtro.q = q.value; $('#resultado').innerHTML = listaBusca(); });
+}
+
+/* ---------- Salvos ---------- */
+function telaSalvos() {
+  const todos = [...SALVOS.keys()];
+  const vis = todos.map(id => aula(id)).filter(a => a && (a.status === 'aprovado' || meu(a)));
+  const escondidas = todos.length - vis.length;
+  const itens = vis.filter(a => !filtroSalvos || a.etapa === filtroSalvos).sort((x, y) => SALVOS.get(y.id).quando - SALVOS.get(x.id).quando);
+  const chips = [`<button type="button" class="chip" data-acao="filtro" data-g="se" data-v="todas" aria-pressed="${!filtroSalvos}">Todas</button>`]
+    .concat(ETAPAS.map(e => `<button type="button" class="chip" data-acao="filtro" data-g="se" data-v="${e.id}" aria-pressed="${filtroSalvos === e.id}">${esc(e.nome)}</button>`)).join('');
+  const cards = itens.map(a => { const s = SALVOS.get(a.id); return `<article class="salvo">
+      <a class="topo-card" href="#aula-${esc(a.id)}">${thumb(a)}<span><span class="rot">${esc(a.bncc[0] || etapa(a.etapa).nome)} <span>· salva ${quando(s.quando)}</span></span><b>${esc(a.titulo)}</b><small>${esc(a.autorInfo.nome)}</small></span></a>
+      <button type="button" class="nota${s.nota ? '' : ' vazia'}" data-acao="nota" data-id="${esc(a.id)}">${s.nota ? esc(s.nota) : ic('nota', 16) + ' Adicionar anotação'}</button>
+      <div class="botoes"><a class="btn" href="#aula-${esc(a.id)}">${ic('plano', 18)} Ver orientações</a><button type="button" class="btn txt" data-acao="remover" data-id="${esc(a.id)}">${ic('lixo', 18)} Remover</button></div>
+    </article>`; }).join('');
+  return `<div class="tela">
+    <header class="cab"><h1>Aulas salvas</h1><p>Práticas pedagógicas arquivadas para o seu planejamento escolar</p></header>
+    <div class="chips rolar" role="group" aria-label="Filtrar por etapa">${chips}</div>
+    <div class="linha-sec"><span class="suave">${itens.length === 1 ? '1 prática salva' : `${itens.length} práticas salvas`}</span>${filtroSalvos ? `<span class="verde">${esc(etapa(filtroSalvos).nome)}</span>` : ''}</div>
+    ${itens.length ? cards : `<p class="vazio">${vis.length ? 'Nenhuma aula salva nesta etapa.' : 'Você ainda não salvou nenhuma aula. No início, toque no marcador de uma aula para guardá-la aqui.'}</p>`}
+    ${escondidas ? `<p class="dica centro">${escondidas === 1 ? '1 aula salva está' : `${escondidas} aulas salvas estão`} em revisão e ${escondidas === 1 ? 'volta' : 'voltam'} a aparecer quando for${escondidas === 1 ? '' : 'em'} aprovada${escondidas === 1 ? '' : 's'}.</p>` : ''}
+  </div>`;
+}
+
+/* ---------- Perfil ---------- */
+function telaPerfil() {
+  const minhas = AULAS.filter(meu).sort((a, b) => b.criado - a.criado);
+  const publicadas = minhas.filter(a => a.status === 'aprovado');
+  const salv = minhas.reduce((t, a) => t + a.salvamentos, 0);
+  const seg = publicadas.reduce((t, a) => t + a.dur, 0);
+  const pend = moderador ? AULAS.filter(a => a.status === 'pendente').length : 0;
+  const rotulo = { aprovado: ['Publicada', ''], pendente: ['Em análise', ' pend'], recusado: ['Recusada', ' rec'] };
+  const pubs = minhas.map(a => { const [t, c] = rotulo[a.status] || ['', '']; return `<article class="pub">
+      <a class="topo-card" href="#aula-${esc(a.id)}">${thumb(a)}<span><span class="rot">${esc(etapa(a.etapa).curto)} <span>· ${esc(nomeDe(TEMAS, a.tema))}</span></span><b>${esc(a.titulo)}</b><small class="duas">${esc(a.descricao)}</small></span></a>
+      ${a.status === 'recusado' && a.motivo ? `<p class="motivo">Motivo: ${esc(a.motivo)}. Edite a aula para enviá-la de novo.</p>` : ''}
+      <div class="pub-pe"><span class="suave">${a.bncc.length ? 'BNCC: ' + esc(a.bncc.join(', ')) : 'Sem habilidade da BNCC marcada'}</span><span class="status${c}">${t}</span><a class="btn mini" href="#editar-${esc(a.id)}">${ic('editar', 16)} Editar</a></div>
+    </article>`; }).join('');
+  return `<div class="tela">
+    <header class="perfil-topo"><span class="av g">${esc(iniciais(eu.nome))}</span><div><h1 class="nome">${esc(eu.nome)}</h1>${eu.usuario ? `<span class="suave">@${esc(eu.usuario)}</span>` : ''}${eu.formacao ? `<div><span class="tag v">${esc(eu.formacao)}</span></div>` : ''}</div><button type="button" class="icone-btn" data-acao="config" aria-label="Configurações">${ic('engrenagem')}</button></header>
+    ${eu.apresentacao ? `<p class="apresentacao">${esc(eu.apresentacao)}</p>` : ''}
+    ${eu.semPerfil ? '<p class="alerta">Seu perfil ainda não foi criado no banco. Saia e entre de novo; se continuar, avise a equipe do projeto.</p>' : ''}
+    ${moderador ? `<a class="aviso-mod" href="#moderacao">${ic('escudo')}<span><b>Moderação</b><small>${pend === 1 ? '1 aula aguardando aprovação' : `${pend} aulas aguardando aprovação`}</small></span>${ic('seta', 18)}</a>` : ''}
+    <div class="stats"><div><b>${publicadas.length}</b><span>Aulas publicadas</span></div><div><b>${salv}</b><span>Salvamentos</span></div><div><b>${seg >= 60 ? Math.round(seg / 60) : seg}</b><span>${seg >= 60 ? 'Minutos de vídeo' : 'Segundos de vídeo'}</span></div></div>
+    <div class="linha-sec"><h3 class="sec">Minhas publicações</h3><span class="suave">${minhas.length === 1 ? '1 aula' : `${minhas.length} aulas`}</span></div>
+    ${minhas.length ? pubs : '<p class="vazio">Você ainda não publicou nenhuma aula. Toque no + para criar a primeira.</p>'}
+  </div>`;
+}
+function abrirConfig() {
+  abrirFolha(`<h3>Configurações</h3>
+    <p class="dica">${esc(sessao.user.email || '')}</p>
+    <button type="button" class="btn largo" data-acao="editar-perfil">${ic('pessoa', 18)} Editar perfil</button>
+    <button type="button" class="btn largo" data-acao="termos">${ic('plano', 18)} Termos do piloto</button>
+    <button type="button" class="btn largo perigo" data-acao="sair">${ic('sair', 18)} Sair da conta</button>
+    <button type="button" class="btn largo txt" data-acao="fechar-folha">Fechar</button>`);
+}
+function abrirEditarPerfil() {
+  abrirFolha(`<h3>Editar perfil</h3>
+    ${campo('p-nome', 'Seu nome', true, 'input', eu.nome, 'Como os colegas vão te ver', 80, 'name')}
+    ${campo('p-formacao', 'Formação ou área', false, 'input', eu.formacao, 'Ex.: Educação Física Escolar', 80)}
+    ${campo('p-apresentacao', 'Apresentação profissional', false, 'textarea', eu.apresentacao, 'Onde atua, com quais turmas, o que gosta de trabalhar com dança', 300)}
+    <p class="erro" id="e-perfil"></p>
+    <div class="botoes"><button type="button" class="btn" data-acao="fechar-folha">Cancelar</button><button type="button" class="btn p" data-acao="gravar-perfil">Salvar</button></div>`);
+}
+
+/* ---------- Moderação ---------- */
+function telaModeracao() {
+  const pend = AULAS.filter(a => a.status === 'pendente').sort((a, b) => a.criado - b.criado);
+  const card = (t, v) => v ? `<div class="card"><h4>${t}</h4><p>${esc(v)}</p></div>` : '';
+  return `<div class="tela">
+    <div class="barra-topo">${btnVoltar()}<div class="centro"><b>Moderação</b><small>${pend.length === 1 ? '1 aguardando' : `${pend.length} aguardando`}</small></div><span></span></div>
+    <p class="dica">Confira o vídeo e a ficha. Aulas aprovadas aparecem no feed de todos. Aulas recusadas voltam para quem publicou, com o motivo.</p>
+    ${pend.length ? pend.map(a => `<article class="mod" data-id="${esc(a.id)}">
+      <div class="autor" style="margin-top:0"><span class="av p">${esc(iniciais(a.autorInfo.nome))}</span>${esc(a.autorInfo.nome)} <span class="suave">· enviada ${quando(a.criado)}</span></div>
+      <div class="midia"><video data-path="${esc(a.video_path)}"${capaDe(a) ? ` poster="${esc(capaDe(a))}"` : ''} controls playsinline preload="none"></video></div>
+      <h2>${esc(a.titulo)}</h2>
+      <div class="tags"><span class="tag v">${esc(etapa(a.etapa).nome)}</span><span class="tag">${esc(nomeDe(TEMAS, a.tema))}</span>${a.bncc.map(c => `<span class="tag">${esc(c)}</span>`).join('')}</div>
+      <p>${esc(a.descricao)}</p>
+      <details><summary>Ver ficha completa</summary>
+        ${card('Objetivo pedagógico', a.objetivo)}
+        <div class="card"><h4>Como realizar</h4><ol class="passos">${a.passos.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+        ${card('Abordagens', a.abordagens.map(id => nomeDe(ABORDAGENS, id)).join(', '))}
+        ${card('Público indicado', a.publico)}${card('Materiais', a.materiais)}${card('Avaliação', a.avaliacao)}${card('Referências', a.referencias)}
+      </details>
+      <div class="botoes"><button type="button" class="btn p" data-acao="aprovar" data-id="${esc(a.id)}">${ic('check', 18)} Aprovar</button><button type="button" class="btn perigo" data-acao="recusar" data-id="${esc(a.id)}">Recusar</button></div>
+    </article>`).join('') : '<p class="vazio">Nenhuma aula aguardando aprovação.</p>'}
+  </div>`;
+}
+async function moderar(id, status, motivo) {
+  try {
+    substituir(normalizar(await api.moderar(id, status, motivo)));
+    fecharFolha();
+    aviso(status === 'aprovado' ? 'Aula aprovada: já aparece no feed' : 'Aula recusada; a autora verá o motivo');
+    render();
+  } catch (e) { aviso(msgErro(e)); }
+}
+
+/* ---------- Nova aula / Editar ---------- */
+function telaForm(a) {
+  const editando = !!a, v = a || {};
+  fs = a
+    ? { id: a.id, etapa: a.etapa, tema: a.tema, abordagens: [...a.abordagens], bncc: [...a.bncc], arquivo: null, video: { url: a.videoLocal || urlDe('videos', a.video_path), path: a.video_path, dur: a.dur, w: 0, h: 0, tam: 0, poster: capaDe(a) } }
+    : { id: null, etapa: null, tema: null, abordagens: [], bncc: [], arquivo: null, video: null };
+  return `<div class="tela form-tela">
+    <div class="barra-topo"><a class="link" href="#${editando ? 'perfil' : 'inicio'}">Cancelar</a><div class="centro"><b>${editando ? 'Editar aula' : 'Nova aula'}</b><small>Vídeo e prática docente</small></div><span></span></div>
+    ${editando && a.status === 'aprovado' ? '<p class="alerta">Ao salvar as alterações, a aula volta para a moderação e sai do feed até ser aprovada de novo.</p>' : ''}
+    <form id="form" novalidate>
+      <div id="area-video">${areaVideo()}</div>
+      <input id="arquivo" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" hidden>
+      <p class="erro" id="e-video"></p>
+      <fieldset><legend>Etapa escolar (BNCC) <i>*</i></legend><div class="chips">${ETAPAS.map(e => chipForm('etapa', e.id, e.nome)).join('')}</div><p class="erro" id="e-etapa"></p></fieldset>
+      <fieldset><legend>Tema da dança <i>*</i></legend><div class="chips">${TEMAS.map(t => chipForm('tema', t.id, t.nome)).join('')}</div><p class="erro" id="e-tema"></p></fieldset>
+      <fieldset><legend>Abordagens pedagógicas <i>*</i></legend><p class="dica">Escolha uma ou mais</p><div class="chips">${ABORDAGENS.map(t => chipForm('abordagens', t.id, t.nome)).join('')}</div><p class="erro" id="e-abordagens"></p></fieldset>
+      <fieldset><legend>Habilidades da BNCC</legend><div id="lista-bncc">${listaBnccForm()}</div></fieldset>
+      <h3 class="sec">Planejamento didático</h3>
+      ${campo('titulo', 'Título da aula', true, 'input', v.titulo, 'Ex.: Ciranda das cores na escola', 80)}
+      ${campo('descricao', 'Descrição da intervenção', true, 'textarea', v.descricao, 'Resumo curto: aparece no feed, sobre o vídeo', 160)}
+      ${campo('objetivo', 'Objetivo pedagógico', true, 'textarea', v.objetivo, 'O que a turma deve experimentar ou aprender?', 400)}
+      ${campo('passos', 'Como realizar', true, 'textarea', (v.passos || []).join('\n'), 'Escreva um passo por linha', 1500)}
+      ${campo('publico', 'Público indicado', false, 'input', v.publico, 'Ex.: 4º e 5º ano', 80)}
+      ${campo('materiais', 'Materiais necessários', false, 'textarea', v.materiais, 'Ex.: caixa de som, cones, fitas', 400)}
+      ${campo('avaliacao', 'Avaliação da aprendizagem', false, 'textarea', v.avaliacao, 'Como você vai observar o que a turma aprendeu?', 400)}
+      ${campo('referencias', 'Referências', false, 'textarea', v.referencias, 'Livros, artigos ou sites, quando houver', 600)}
+      ${campo('palavras', 'Palavras-chave', false, 'input', (v.palavras || []).join(', '), 'Separe por vírgulas (até 8)', 200)}
+      <label class="check"><input type="checkbox" id="autorizacao"${editando ? ' checked' : ''}><span>Declaro que tenho autorização de uso de imagem de todas as pessoas que aparecem no vídeo e, no caso de crianças e adolescentes, de seus responsáveis.</span></label>
+      <p class="erro" id="e-autorizacao"></p>
+      <p class="erro" id="e-geral" role="alert"></p>
+      <button class="btn p largo" type="submit" id="btn-publicar">${editando ? 'Salvar alterações' : 'Publicar aula de dança'}</button>
+      <p class="dica centro">A aula passa pela moderação antes de aparecer no feed. Até lá, só você a vê.</p>
+    </form>
+    ${editando ? `<div class="zona-perigo"><button type="button" class="btn largo perigo" data-acao="excluir" data-id="${esc(a.id)}">${ic('lixo', 18)} Excluir esta aula</button></div>` : ''}
+  </div>`;
+}
+const chipForm = (c, id, nome) => {
+  const on = c === 'abordagens' ? fs.abordagens.includes(id) : fs[c] === id;
+  return `<button type="button" class="chip" data-acao="chip-form" data-c="${c}" data-v="${id}" aria-pressed="${on}">${esc(nome)}</button>`;
+};
+function listaBnccForm() {
+  if (!fs.etapa) return '<p class="dica">Escolha a etapa escolar para ver as habilidades de dança.</p>';
+  return '<p class="dica">Opcional. Marque as que a aula trabalha.</p>' + BNCC.filter(b => b.etapa === fs.etapa).map(b =>
+    `<label class="hab-op"><input type="checkbox" data-bncc="${b.cod}"${fs.bncc.includes(b.cod) ? ' checked' : ''}><span><b>${b.cod}</b><small>${esc(b.ano)}</small><p>${esc(b.txt)}</p></span></label>`).join('');
+}
+function areaVideo() {
+  const v = fs.video;
+  if (!v) return `<button type="button" class="escolha-video" data-acao="escolher-video"><span class="icone-grande">${ic('video', 30)}</span><b>Escolher vídeo vertical</b><span class="dica">Até ${CONFIG.limiteSeg} segundos e ${CONFIG.limiteMB} MB, gravado com o celular em pé (9:16)</span></button>`;
+  const horizontal = v.w > 0 && v.w > v.h;
+  return `<div class="escolha-video cheio"><video${v.url ? ` src="${esc(v.url)}"` : ` data-path="${esc(v.path || '')}"`}${v.poster ? ` poster="${esc(v.poster)}"` : ''} muted playsinline loop autoplay></video><span class="selo">${horizontal ? 'Vídeo horizontal' : 'Vídeo vertical 9:16'}</span></div>
+    <div class="video-info"><span>${durTxt(v.dur)}${v.tam ? ` · ${mb(v.tam)}` : ''}${v.w ? ` · ${v.w}×${v.h}` : ''}</span><button type="button" class="link" data-acao="escolher-video">Trocar vídeo</button></div>
+    ${horizontal ? '<p class="alerta">O vídeo está na horizontal: no feed ele vai aparecer cortado nas laterais. Se puder, grave com o celular em pé.</p>' : ''}`;
+}
+function tipoVideo(f) {
+  const ext = ((f.name || '').split('.').pop() || '').toLowerCase();
+  const t = (f.type || '').toLowerCase();
+  if (t === 'video/mp4' || ext === 'mp4' || ext === 'm4v') return { ext: 'mp4', tipo: 'video/mp4' };
+  if (t === 'video/quicktime' || ext === 'mov' || ext === 'qt') return { ext: 'mov', tipo: 'video/quicktime' };
+  if (t === 'video/webm' || ext === 'webm') return { ext: 'webm', tipo: 'video/webm' };
+  return null;
+}
+function lerMeta(url) {
+  return new Promise((ok, falha) => {
+    const v = document.createElement('video');
+    const t = setTimeout(() => falha(new Error('tempo')), 15000);
+    v.preload = 'metadata'; v.muted = true; v.playsInline = true;
+    v.onloadedmetadata = () => { clearTimeout(t); ok({ dur: v.duration, w: v.videoWidth, h: v.videoHeight }); };
+    v.onerror = () => { clearTimeout(t); falha(new Error('erro')); };
+    v.src = url;
+  });
+}
+/* Tira um quadro do vídeo para servir de capa (miniatura) */
+function gerarCapa(url) {
+  return new Promise(ok => {
+    const v = document.createElement('video');
+    let feito = false;
+    const fim = b => { if (!feito) { feito = true; ok(b); } };
+    setTimeout(() => fim(null), 8000);
+    v.muted = true; v.playsInline = true; v.preload = 'auto';
+    v.addEventListener('loadeddata', () => { try { v.currentTime = Math.min(1, (v.duration || 2) / 2); } catch (e) { fim(null); } }, { once: true });
+    v.addEventListener('seeked', () => {
+      try {
+        const w = 360, h = Math.round(w * (v.videoHeight || 16) / (v.videoWidth || 9));
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(v, 0, 0, w, h);
+        c.toBlob(b => fim(b), 'image/jpeg', 0.78);
+      } catch (e) { fim(null); }
+    }, { once: true });
+    v.addEventListener('error', () => fim(null), { once: true });
+    v.src = url;
+  });
+}
+function erro(id, msg) {
+  const el = $('#e-' + id);
+  if (el) el.textContent = msg;
+  const f = $('#f-' + id);
+  if (f) f.setAttribute('aria-invalid', msg ? 'true' : 'false');
+}
+function ligarForm() {
+  const inp = $('#arquivo');
+  inp.addEventListener('change', async () => {
+    const f = inp.files && inp.files[0];
+    inp.value = '';
+    if (!f) return;
+    erro('video', '');
+    if (!tipoVideo(f)) { erro('video', 'Formato não aceito. Use vídeos MP4 ou MOV, os formatos comuns de celular.'); return; }
+    if (f.size > CONFIG.limiteMB * 1048576) { erro('video', `Este vídeo tem ${mb(f.size)}. Por enquanto o limite é de ${CONFIG.limiteMB} MB: grave em 720p ou encurte o vídeo.`); return; }
+    const url = URL.createObjectURL(f);
+    let meta;
+    try { meta = await lerMeta(url); }
+    catch (e) { URL.revokeObjectURL(url); erro('video', 'Não consegui abrir este vídeo neste navegador. Tente outro arquivo ou grave de novo.'); return; }
+    if (isFinite(meta.dur) && meta.dur > CONFIG.limiteSeg + 0.5) { URL.revokeObjectURL(url); erro('video', `Este vídeo tem ${durTxt(meta.dur)}. O limite é de ${CONFIG.limiteSeg} segundos.`); return; }
+    if (!fs) return;
+    fs.arquivo = f;
+    fs.video = { url, dur: isFinite(meta.dur) ? meta.dur : 1, w: meta.w, h: meta.h, tam: f.size, poster: '' };
+    $('#area-video').innerHTML = areaVideo();
+  });
+  $('#form').addEventListener('submit', e => { e.preventDefault(); publicar(); });
+  const pv = $('#area-video video[data-path]');
+  if (pv && pv.dataset.path) garantirLinks('videos', [pv.dataset.path]).then(() => { const u = urlDe('videos', pv.dataset.path); if (u && !pv.getAttribute('src')) pv.src = u; }).catch(() => {});
+}
+let publicando = false;
+async function publicar() {
+  if (publicando) return;
+  const val = id => (($('#f-' + id) || {}).value || '').trim();
+  const d = {
+    titulo: val('titulo'), descricao: val('descricao'), objetivo: val('objetivo'),
+    passos: val('passos').split('\n').map(x => x.replace(/^\s*(\d+\s*[.)-]\s*|[-•]\s*)/, '').trim()).filter(Boolean).slice(0, 30),
+    publico: val('publico') || null, materiais: val('materiais') || null, avaliacao: val('avaliacao') || null, referencias: val('referencias') || null,
+    palavras: val('palavras').split(',').map(x => x.trim().slice(0, 40)).filter(Boolean).slice(0, 8)
+  };
+  const erros = [];
+  const marca = (id, msg) => { erro(id, msg); erros.push(id); };
+  ['video', 'etapa', 'tema', 'abordagens', 'titulo', 'descricao', 'objetivo', 'passos', 'autorizacao', 'geral'].forEach(id => erro(id, ''));
+  if (!fs.video) marca('video', 'Escolha o vídeo da aula.');
+  if (!fs.etapa) marca('etapa', 'Escolha a etapa escolar.');
+  if (!fs.tema) marca('tema', 'Escolha o tema da dança.');
+  if (!fs.abordagens.length) marca('abordagens', 'Escolha pelo menos uma abordagem pedagógica.');
+  if (d.titulo.length < 3) marca('titulo', 'Dê um título para a aula (pelo menos 3 letras).');
+  if (d.descricao.length < 3) marca('descricao', 'Escreva uma descrição curta da intervenção.');
+  if (d.objetivo.length < 3) marca('objetivo', 'Escreva o objetivo pedagógico.');
+  if (!d.passos.length) marca('passos', 'Descreva como realizar, um passo por linha.');
+  else if (d.passos.some(x => x.length > 400)) marca('passos', 'Cada passo pode ter até 400 caracteres. Quebre os passos longos em mais linhas.');
+  if (!$('#autorizacao').checked) marca('autorizacao', 'Confirme a autorização de imagem para publicar.');
+  if (erros.length) {
+    const alvo = $('#e-' + erros[0]);
+    (alvo.closest('fieldset, label') || alvo).scrollIntoView({ block: 'center', behavior: reduzir ? 'auto' : 'smooth' });
+    aviso('Confira os campos destacados');
+    return;
+  }
+  publicando = true;
+  const btn = $('#btn-publicar'), textoBtn = btn.textContent;
+  btn.disabled = true;
+  const passo = t => { btn.textContent = t; };
+  const uid = sessao.user.id, enviados = [];
+  const estado = fs;
+  try {
+    const campos = { ...d, etapa: estado.etapa, tema: estado.tema, abordagens: [...estado.abordagens], bncc: BNCC.filter(b => estado.bncc.includes(b.cod)).map(b => b.cod), autorizacao_imagem: true };
+    let videoLocal = null, capaLocal = null;
+    if (estado.arquivo) {
+      const { ext, tipo } = tipoVideo(estado.arquivo);
+      const base = novoId();
+      const video_path = `${uid}/${base}.${ext}`;
+      passo('Enviando o vídeo…');
+      await api.enviar('videos', video_path, estado.arquivo, tipo);
+      enviados.push(['videos', video_path]);
+      videoLocal = estado.video.url;
+      passo('Preparando a capa…');
+      let capa_path = null;
+      const capa = await gerarCapa(estado.video.url);
+      if (capa) {
+        try { capa_path = `${uid}/${base}.jpg`; await api.enviar('capas', capa_path, capa, 'image/jpeg'); enviados.push(['capas', capa_path]); capaLocal = URL.createObjectURL(capa); }
+        catch (e) { capa_path = null; }
+      }
+      campos.video_path = video_path;
+      campos.capa_path = capa_path;
+      campos.duracao_seg = Math.min(CONFIG.limiteSeg, Math.max(1, Math.round(estado.video.dur || 1)));
+    }
+    passo('Salvando a aula…');
+    let linha;
+    if (estado.id) {
+      const antiga = aula(estado.id);
+      linha = await api.editarAula(estado.id, campos);
+      if (estado.arquivo && antiga) {
+        api.apagarArquivos('videos', [antiga.video_path]).catch(() => {});
+        if (antiga.capa_path) api.apagarArquivos('capas', [antiga.capa_path]).catch(() => {});
+      }
+    } else {
+      linha = await api.criarAula(campos);
+    }
+    const nova = normalizar(linha);
+    if (videoLocal) nova.videoLocal = videoLocal;
+    if (capaLocal) nova.capaLocal = capaLocal;
+    substituir(nova);
+    if (!estado.id) feedIndice = 0;
+    aviso(nova.status === 'aprovado' ? 'Alterações salvas' : 'Aula enviada para a moderação. Só você a vê até ser aprovada.');
+    publicando = false;
+    fs = null;
+    ir('perfil');
+  } catch (e) {
+    enviados.forEach(([b, p]) => api.apagarArquivos(b, [p]).catch(() => {}));
+    publicando = false;
+    if (rotaAtual() === 'nova' || rotaAtual().startsWith('editar-')) {
+      erro('geral', msgErro(e));
+      btn.disabled = false; btn.textContent = textoBtn;
+      $('#e-geral').scrollIntoView({ block: 'center' });
+    }
+    aviso('Não foi possível salvar a aula');
+  }
+}
+async function excluirAula(id, botao) {
+  if (botao.dataset.confirmar !== '1') { botao.dataset.confirmar = '1'; botao.textContent = 'Toque de novo para excluir de vez'; return; }
+  const a = aula(id);
+  if (!a) return;
+  botao.disabled = true; botao.textContent = 'Excluindo…';
+  try {
+    await api.apagarAula(id);
+    api.apagarArquivos('videos', [a.video_path]).catch(() => {});
+    if (a.capa_path) api.apagarArquivos('capas', [a.capa_path]).catch(() => {});
+    AULAS = AULAS.filter(x => x.id !== id);
+    SALVOS.delete(id);
+    fs = null;
+    aviso('Aula excluída');
+    ir('perfil');
+  } catch (e) {
+    botao.disabled = false; botao.dataset.confirmar = ''; botao.innerHTML = ic('lixo', 18) + ' Excluir esta aula';
+    aviso(msgErro(e));
+  }
+}
+
+/* ---------- Salvar, anotar, compartilhar ---------- */
+async function alternarSalvo(id) {
+  const a = aula(id);
+  if (!a) return;
+  const estava = SALVOS.has(id);
+  if (estava) { SALVOS.delete(id); a.salvamentos = Math.max(0, a.salvamentos - 1); }
+  else { SALVOS.set(id, { nota: '', quando: Date.now() }); a.salvamentos += 1; }
+  atualizarSalvar(id);
+  try {
+    if (estava) { await api.removerSalvo(id); aviso('Removida das aulas salvas'); }
+    else { await api.salvar(id); abrirNota(id, true); }
+  } catch (e) {
+    if (estava) { SALVOS.set(id, { nota: '', quando: Date.now() }); a.salvamentos += 1; }
+    else { SALVOS.delete(id); a.salvamentos = Math.max(0, a.salvamentos - 1); }
+    atualizarSalvar(id);
+    aviso(msgErro(e));
+  }
+}
+function atualizarSalvar(id) {
+  const a = aula(id), s = SALVOS.has(id);
+  document.querySelectorAll('[data-acao="salvar"]').forEach(b => {
+    if (b.dataset.id !== id) return;
+    b.setAttribute('aria-pressed', s);
+    const n = b.querySelector('.n');
+    if (n) n.textContent = a.salvamentos;
+    if (b.classList.contains('btn')) { b.classList.toggle('p', !s); b.innerHTML = s ? ic('check', 18) + ' Salvo' : ic('salvo', 18) + ' Salvar'; }
+  });
+  const m = $('.ficha .meta');
+  if (m) m.textContent = textoSalv(a.salvamentos);
+}
+function abrirNota(id, recemSalvo) {
+  const atual = (SALVOS.get(id) || {}).nota || '';
+  abrirFolha(`<h3>${recemSalvo ? 'Aula salva' : 'Anotação'}</h3>
+    <p class="dica">${recemSalvo ? 'Quer anotar como pretende usar esta aula? Só você vê.' : 'Só você vê esta anotação.'}</p>
+    <textarea id="txt-nota" maxlength="280" placeholder="Ex.: aplicar com o 4º ano na semana do folclore">${esc(atual)}</textarea>
+    <div class="botoes"><button type="button" class="btn" data-acao="fechar-folha">${recemSalvo ? 'Agora não' : 'Cancelar'}</button><button type="button" class="btn p" data-acao="gravar-nota" data-id="${esc(id)}">Salvar anotação</button></div>`);
+}
+function compartilhar(id) {
+  const a = aula(id);
+  if (!a) return;
+  const url = location.href.split('#')[0] + '#aula-' + a.id;
+  const txt = `${a.titulo}: ${a.descricao} ${url}`;
+  const falhou = () => aviso('Não consegui copiar neste navegador');
+  if (navigator.share) { navigator.share({ title: a.titulo, text: a.descricao, url }).catch(() => {}); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => aviso('Link da aula copiado. Só abre para quem tem conta.'), falhou);
+  else falhou();
+}
+
+/* ---------- Folha inferior e aviso ---------- */
+function abrirFolha(html) { folha.innerHTML = `<div class="painel" role="dialog" aria-modal="true">${html}</div>`; folha.hidden = false; }
+function fecharFolha() { folha.hidden = true; folha.innerHTML = ''; }
+let tAviso = 0;
+function aviso(t) {
+  const el = $('#aviso');
+  el.textContent = t; el.classList.add('on');
+  clearTimeout(tAviso); tAviso = setTimeout(() => el.classList.remove('on'), 3200);
+}
+
+/* ---------- Toques ---------- */
+folha.addEventListener('click', e => { if (e.target === folha) fecharFolha(); });
+document.addEventListener('input', e => {
+  const id = e.target.id || '';
+  if (id.startsWith('f-')) erro(id.slice(2), '');
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'autorizacao') erro('autorizacao', '');
+  if (e.target.id === 'aceite') erro('aceite', '');
+  const c = e.target.closest('[data-bncc]');
+  if (!c || !fs) return;
+  const cod = c.dataset.bncc;
+  fs.bncc = c.checked ? fs.bncc.concat(cod) : fs.bncc.filter(x => x !== cod);
+});
+document.addEventListener('click', async e => {
+  const alvo = e.target.closest('[data-acao]');
+  if (!alvo) {
+    const clip = e.target.closest('.clip');
+    if (clip && !e.target.closest('a, button')) {
+      const v = clip.querySelector('video');
+      if (!v.getAttribute('src')) return;
+      if (v.paused) tocar(v); else { v.pause(); clip.classList.add('pausado'); }
+    }
+    return;
+  }
+  const id = alvo.dataset.id, ac = alvo.dataset.acao;
+  if (ac === 'salvar') alternarSalvo(id);
+  else if (ac === 'voltar') ir(rotaAnterior && rotaAnterior !== rotaAtual() ? rotaAnterior : 'inicio');
+  else if (ac === 'compartilhar') compartilhar(id);
+  else if (ac === 'nota') abrirNota(id, false);
+  else if (ac === 'gravar-nota') {
+    const nota = $('#txt-nota').value.trim().slice(0, 280);
+    fecharFolha();
+    const s = SALVOS.get(id);
+    if (!s) return;
+    const antes = s.nota; s.nota = nota;
+    if (rotaAtual() === 'salvos') render();
+    try { await api.anotar(id, nota || null); aviso('Anotação salva'); }
+    catch (err) { s.nota = antes; aviso(msgErro(err)); if (rotaAtual() === 'salvos') render(); }
+  }
+  else if (ac === 'remover') {
+    const a = aula(id), s = SALVOS.get(id);
+    SALVOS.delete(id); if (a) a.salvamentos = Math.max(0, a.salvamentos - 1); render();
+    try { await api.removerSalvo(id); aviso('Removida das aulas salvas'); }
+    catch (err) { if (s) { SALVOS.set(id, s); if (a) a.salvamentos += 1; } aviso(msgErro(err)); render(); }
+  }
+  else if (ac === 'fechar-folha') fecharFolha();
+  else if (ac === 'config') abrirConfig();
+  else if (ac === 'termos') abrirTermos();
+  else if (ac === 'editar-perfil') abrirEditarPerfil();
+  else if (ac === 'gravar-perfil') {
+    const nome = ($('#f-p-nome').value || '').trim(), formacao = ($('#f-p-formacao').value || '').trim(), apresentacao = ($('#f-p-apresentacao').value || '').trim();
+    if (nome.length < 2) { erro('p-nome', 'Escreva o seu nome.'); return; }
+    alvo.disabled = true;
+    try {
+      const p = await api.salvarPerfil(eu.id, { nome, formacao: formacao || null, apresentacao: apresentacao || null });
+      eu = { ...eu, ...p, semPerfil: false };
+      AULAS.forEach(a => { if (meu(a)) a.autorInfo = { ...a.autorInfo, nome: eu.nome, formacao: eu.formacao }; });
+      fecharFolha(); aviso('Perfil atualizado'); render();
+    } catch (err) { alvo.disabled = false; erro('perfil', msgErro(err)); }
+  }
+  else if (ac === 'sair') {
+    fecharFolha();
+    sessao = null; limparDados(); modoEntrar = 'entrar';
+    try { await api.sair(); } catch (err) {}
+    if (rotaAtual() !== 'inicio') history.replaceState(null, '', '#inicio');
+    render();
+  }
+  else if (ac === 'modo') { modoEntrar = alvo.dataset.v; render(); }
+  else if (ac === 'recarregar') { carregado = false; render(); }
+  else if (ac === 'aprovar') { alvo.disabled = true; moderar(id, 'aprovado'); }
+  else if (ac === 'recusar') {
+    abrirFolha(`<h3>Recusar aula</h3><p class="dica">Explique o motivo. A autora verá esta mensagem e poderá corrigir a aula.</p>
+      <textarea id="txt-motivo" maxlength="300" placeholder="Ex.: o vídeo mostra o rosto de alunos; envie uma versão sem identificação"></textarea>
+      <p class="erro" id="e-motivo"></p>
+      <div class="botoes"><button type="button" class="btn" data-acao="fechar-folha">Cancelar</button><button type="button" class="btn perigo" data-acao="confirmar-recusa" data-id="${esc(id)}">Recusar</button></div>`);
+  }
+  else if (ac === 'confirmar-recusa') {
+    const motivo = ($('#txt-motivo').value || '').trim();
+    if (motivo.length < 3) { erro('motivo', 'Escreva o motivo para a autora.'); return; }
+    alvo.disabled = true;
+    moderar(id, 'recusado', motivo.slice(0, 300));
+  }
+  else if (ac === 'excluir') excluirAula(id, alvo);
+  else if (ac === 'filtro') {
+    const g = alvo.dataset.g, v = alvo.dataset.v;
+    if (g === 'se') { filtroSalvos = v === 'todas' ? null : v; render(); return; }
+    filtro[g] = filtro[g] === v ? null : v;
+    alvo.parentElement.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === filtro[g]));
+    $('#resultado').innerHTML = listaBusca();
+  }
+  else if (ac === 'limpar-filtros') { filtro.q = ''; filtro.etapa = filtro.tema = filtro.abord = null; render(); }
+  else if (ac === 'escolher-video') $('#arquivo').click();
+  else if (ac === 'chip-form') {
+    const c = alvo.dataset.c, v = alvo.dataset.v;
+    if (c === 'abordagens') {
+      fs.abordagens = fs.abordagens.includes(v) ? fs.abordagens.filter(x => x !== v) : fs.abordagens.concat(v);
+      alvo.setAttribute('aria-pressed', fs.abordagens.includes(v));
+    } else {
+      fs[c] = fs[c] === v ? null : v;
+      alvo.parentElement.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === fs[c]));
+    }
+    if (c === 'etapa') { fs.bncc = fs.bncc.filter(cod => (hab(cod) || {}).etapa === fs.etapa); $('#lista-bncc').innerHTML = listaBnccForm(); }
+    erro(c, '');
+  }
+});
+
+/* Ao voltar para o app depois de um tempo, busca as novidades */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !sessao || !carregado || Date.now() - ultimaCarga < 300000) return;
+  const r = rotaAtual();
+  if (r === 'nova' || r.startsWith('editar-') || publicando) return;
+  carregarTudo().then(() => { if (rotaAtual() === r) render(); }).catch(() => {});
+});
+
+/* ---------- Início ---------- */
+api.aoMudarSessao((evento, s) => {
+  if (evento === 'SIGNED_OUT') {
+    if (!sessao) return;
+    sessao = null; limparDados(); render();
+  } else if (s && (evento === 'TOKEN_REFRESHED' || evento === 'USER_UPDATED')) {
+    sessao = s;
+  }
+});
+api.sessao().then(s => { sessao = s; render(); }).catch(() => { sessao = null; render(); });
+})();
+</script>
+</body>
+</html>
