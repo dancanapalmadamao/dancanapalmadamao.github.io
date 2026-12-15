@@ -359,7 +359,8 @@ const BNCC = [
 /* ---------- Acesso ao Supabase (toda conversa com o banco passa por aqui) ---------- */
 function criarApi() {
   const sb = window.supabase.createClient(CONFIG.url, CONFIG.chave);
-  const CAMPOS = 'id,autor_id,titulo,descricao,objetivo,passos,etapa,tema,abordagens,bncc,publico,materiais,avaliacao,referencias,palavras,video_path,capa_path,duracao_seg,status,motivo_recusa,criado_em,autor:perfis(id,nome,usuario,formacao),contagem:contagens(salvamentos)';
+  /* "!aulas_autor_id_fkey" diz qual ligação usar: entre aulas e perfis também existe o caminho pela tabela de salvos */
+  const CAMPOS = 'id,autor_id,titulo,descricao,objetivo,passos,etapa,tema,abordagens,bncc,publico,materiais,avaliacao,referencias,palavras,video_path,capa_path,duracao_seg,status,motivo_recusa,criado_em,autor:perfis!aulas_autor_id_fkey(id,nome,usuario,formacao),contagem:contagens(salvamentos)';
   const PERFIL = 'id,nome,usuario,formacao,apresentacao';
   const ok = ({ data, error }) => { if (error) throw error; return data; };
   return {
@@ -472,7 +473,9 @@ function msgErro(e) {
   if (/BNCC|pasta do próprio autor|Cada passo|palavra-chave/.test(m)) return m;
   if (/row-level security|permission denied|violates/i.test(m)) return 'Você não tem permissão para fazer isso.';
   if (/jwt|refresh token|session/i.test(m)) return 'Sua sessão expirou. Saia e entre de novo.';
-  return 'Algo deu errado. Tente de novo em instantes.';
+  /* erro inesperado: mostra o detalhe técnico para facilitar a correção */
+  const codigo = e && e.code ? `${e.code} ` : '';
+  return 'Algo deu errado. Tente de novo em instantes.' + (m ? ` Detalhe técnico: ${codigo}${m.slice(0, 160)}` : '');
 }
 
 /* ---------- Carregar os dados de quem entrou ---------- */
